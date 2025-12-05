@@ -1,0 +1,25 @@
+menu "Board Selection"
+
+    choice BOARD_SELECTION
+        prompt "Select Development Board"
+        default BOARD_ECHOEAR
+        help
+            Select the development board to use for this project.
+
+        config BOARD_ECHOEAR
+            bool "EchoEar Board"
+            help
+                Use EchoEar development board
+
+        config BOARD_SHIZHANPI
+            bool "ShiZhanPi (立创实战派) Board"
+            help
+                Use ShiZhanPi (立创实战派) ESP32-S3 development board
+    endchoice
+
+    config BOARD_NAME
+        string
+        default "echoear" if BOARD_ECHOEAR
+        default "shizhanpi" if BOARD_SHIZHANPI
+
+endmenu

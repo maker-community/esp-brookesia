@@ -1,6 +1,15 @@
 file(GLOB_RECURSE MAIN_SRCS ./*.cpp ./*.c)
 set(EMBEDDED_FILES "")
 
+# Determine which BSP to use based on board selection
+if(CONFIG_BOARD_SHIZHANPI)
+    set(BSP_COMPONENT "shizhanpi")
+    message(STATUS "Using ShiZhanPi (立创实战派) BSP")
+else()
+    set(BSP_COMPONENT "echoear")
+    message(STATUS "Using EchoEar BSP")
+endif()
+
 if (CONFIG_EXAMPLE_COZE_AGENT_PRIVATE_KEY_FILE_PATH)
     list(APPEND EMBEDDED_FILES ${CONFIG_EXAMPLE_COZE_AGENT_PRIVATE_KEY_FILE_PATH})
     message(STATUS "Coze Private Key Path: ${CONFIG_EXAMPLE_COZE_AGENT_PRIVATE_KEY_FILE_PATH}")
